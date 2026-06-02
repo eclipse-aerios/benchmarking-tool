@@ -5,6 +5,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --only=production
 COPY . .
+RUN mkdir -p /app/logs && chown node:node /app/logs
 
 RUN apt-get update && apt-get install -y \
     wget \

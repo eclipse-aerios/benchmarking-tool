@@ -1,7 +1,9 @@
 const winston = require('winston');
+const path = require('path');
 const { combine, timestamp, json } = winston.format;
 
 const LOGGER_LEVEL = process.env.LOGGER_LEVEL || 'info';
+const LOGS_DIR = process.env.LOGS_DIR || path.join(process.cwd(), 'logs');
 
 // Formato personalizado para incluir fecha, hora y milisegundos en consola
 const customFormat = winston.format.printf(({ level, message, timestamp, service }) => {
@@ -20,12 +22,12 @@ const logger = winston.createLogger({
     // - Write all logs with importance level of `error` or higher to `error.log`
     //   (i.e., error, fatal, but not other levels)
     //
-    new winston.transports.File({ filename: './logs/error.log', level: 'error' }),
+    new winston.transports.File({ filename: path.join(LOGS_DIR, 'error.log'), level: 'error' }),
     //
     // - Write all logs with importance level of `info` or higher to `combined.log`
     //   (i.e., fatal, error, warn, and info, but not trace)
     //
-    new winston.transports.File({ filename: './logs/combined.log' }),
+    new winston.transports.File({ filename: path.join(LOGS_DIR, 'combined.log') }),
     // new winston.transports.Console({
     //   format: winston.format.simple(), // Esto hace que los logs sean más legibles en consola
     // }),

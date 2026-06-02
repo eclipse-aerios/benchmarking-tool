@@ -5,6 +5,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --only=production
 COPY . .
+RUN mkdir -p /app/logs && chown node:node /app/logs
 
 RUN apt-get update && apt-get install -y \
     wget \
@@ -12,7 +13,7 @@ RUN apt-get update && apt-get install -y \
     iperf3 \
     && rm -rf /var/lib/apt/lists/*
 
-RUN chmod -R a+rwX /app && mkdir -p /opt/aerios && chmod 755 /opt/aerios && \
+RUN mkdir -p /opt/aerios && chmod 755 /opt/aerios && \
     wget https://cdn.geekbench.com/Geekbench-6.5.0-LinuxARMPreview.tar.gz && \
     tar -xzvf Geekbench-6.5.0-LinuxARMPreview.tar.gz && \  
     mv Geekbench-6.5.0-LinuxARMPreview /opt/aerios/geekbench && \
